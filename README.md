@@ -1,5 +1,5 @@
 # Double N-Backs On The Dime
-A single-file dual n-back app that works on mobile and desktop devices.
+A single-file dual n-back app that works on mobile and desktop devices, and can also sync between multiple devices.
 
 Check it out: https://aviv.yai.sh/dnbd/
 
