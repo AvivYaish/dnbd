@@ -1,7 +1,7 @@
-# DoubleNBacksOnTheDime
+# Double N-Backs On The Dime
 A single-file dual n-back app that works on mobile and desktop devices.
 
-Check it out: https://aviv.yai.sh/DoubleNBacksOnTheDime/
+Check it out: https://aviv.yai.sh/dnbd/
 
 Inspired by Brain Workshop and named after Minutemen's Double Nickels on the Dime, but unaffiliated with both.
 
