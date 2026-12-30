@@ -1182,15 +1182,17 @@ const ACTIONS = { play: start, theme: () => swapTheme(() => { my.theme = nextThe
 const switchUser = name => { disk.write('theme', my.theme); disk.write('user', name); loadUser(name); sheet('settings') }, flag = (on, input) => setGame(encode({ ...game, [input.dataset.set]: on }))
 const ENTER = { newUser: 'addUser', joinCode: 'join', cue: 'close' }   // What Enter does in a text field
 const CHANGES = { manual: (_, input) => setManual(input.value == 'Manual'), reversed: flag, selfPaced: flag, user: switchUser, which: drawChart, measure: drawChart }
-const focusOn = act => document.querySelector(`[data-act="${act}"]`)?.focus(), run = call => { const [name, ...args] = call.split(':'); ACTIONS[name](...args) }
+const focusOn = act => document.querySelector(`[data-act="${act}"]`)?.focus()
+// What a button does: data-act="name:text" calls ACTIONS.name('text'), with the button as `this`. So the page has no code in its attributes, and the browser refuses any that gets there.
+const doAct = (call,button) => { const [name,...texts] = call.split(':'); return ACTIONS[name].apply(button,texts) }
 onclick = e => {
   const data = e.target.closest('[data-act], [data-down]')?.dataset, act = data?.act ?? (e.detail ? null : data?.down)   // A click without a pointer comes from the keyboard
   if (rekeying && !act?.startsWith('rekey')) { rekeying = null; if ($('sheet').open) sheet(shown) }
-  if (act) { run(act); if (!play && touring == null) focusOn(act) } else if (e.target == $('sheet')) $('sheet').close(); else if (e.target.closest('#eyes')) closeEyes()
+  if (act) { doAct(act); if (!play && touring == null) focusOn(act) } else if (e.target == $('sheet')) $('sheet').close(); else if (e.target.closest('#eyes')) closeEyes()
 }
 onpointerdown = e => {
   const down = e.target.closest('[data-down]')?.dataset.down
-  if (down) run(down); else if (play && on.mouse && e.pointerType == 'mouse' && e.button != 1 && e.target.closest('.cell, #space') && !e.target.closest('button') && play.asks.length == 2 && !has('m')) press(play.asks[e.button ? 1 : 0].id)
+  if (down) doAct(down); else if (play && on.mouse && e.pointerType == 'mouse' && e.button != 1 && e.target.closest('.cell, #space') && !e.target.closest('button') && play.asks.length == 2 && !has('m')) press(play.asks[e.button ? 1 : 0].id)
 }
 oninput = e => {
   const input = e.target, key = input.dataset.set, value = !key ? 0 : SET[key]?.[2] == 'some' ? [...document.querySelectorAll(`[data-set=${key}]:checked`)].map(i => i.value) : input.type == 'checkbox' ? input.checked : input.value
@@ -1214,13 +1216,13 @@ onkeydown = e => {
     sheet('settings'); focusOn('rekey:' + id); return e.preventDefault()
   }
   if (touring != null) { const move = /^(arrowright|enter| )$/.test(key) ? 1 : key == 'arrowleft' ? -1 : key == 'escape' && 'end'; if (move) { tour(move); return e.preventDefault() } if (!TOUR[touring][3]) return }   // On a "press this" card the answer keys work
-  if ($('sheet').open) { if (key == 'enter' && ENTER[e.target.id]) { clearTimeout(joinTimer); run(ENTER[e.target.id]) } return }
+  if ($('sheet').open) { if (key == 'enter' && ENTER[e.target.id]) { clearTimeout(joinTimer); doAct(ENTER[e.target.id]) } return }
   if (/^( |enter)$/.test(key) && e.target.matches?.(':is(button, input):focus-visible')) return   // Enter and Space press the control you tabbed to
   const mine = id => on[id] == key || on[id + 'Alt'] == key, asked = play?.asks.filter(q => mine(q.id)) ?? [], shortcut = Object.keys(SHORTCUTS).find(id => mine(id) && INGAME.includes(id) == !!play)
   if (!$('eyes').hidden) closeEyes()
   else if (play && has('m') && /^([\d.-]|backspace|delete)$/.test(key)) type(key.length > 1 ? 'clear' : key)
   else if (asked.length) asked.forEach(q => press(q.id))   // Answer keys win over shortcuts
-  else if (shortcut) run(SHORTCUTS[shortcut][2])
+  else if (shortcut) doAct(SHORTCUTS[shortcut][2])
   else if (key != ' ') return
   e.preventDefault()
 }
