@@ -94,11 +94,12 @@ dialog header { position: sticky; top: 0; z-index: 2; background: var(--bg); pad
 .add, .coded { display: flex; align-items: center; justify-content: center; gap: var(--gap) } .add input { flex: 1; min-width: 0 } @media (max-width: 17em) { .add { flex-wrap: wrap } }
 .code { min-width: 0; font: 700 1.1rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all }
 /* A part that folds: a button while it is closed, and a box around what it holds while it is open. In a list, an entry stays a row */
-:where(details:not(.entry)) { padding: 0 .9rem; border: 1.5px solid var(--line); border-radius: var(--r); text-align: left } :where(details:not(.entry)[open]) { padding-bottom: .9rem; border-color: transparent; background: var(--fill) }
+:where(details:not(.entry, .topic)) { padding: 0 .9rem; border: 1.5px solid var(--line); border-radius: var(--r); text-align: left } :where(details:not(.entry, .topic)[open]) { padding-bottom: .9rem; border-color: transparent; background: var(--fill) }
 summary { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; cursor: pointer } summary::-webkit-details-marker { display: none } [open] > summary > .ico { transform: rotate(180deg) }
 /* The Sync buttons. They are dim until you add a device */
 .syncs { position: relative } .syncs.unset { color: var(--dim) } .syncs.done { color: var(--up) } .alert:not(.busy, .done)::after { content: ""; position: absolute; inset: .4rem .4rem auto auto; width: .7rem; height: .7rem; border-radius: 50%; background: var(--bad); border: 1px solid var(--bg); forced-color-adjust: none } .alert.away::after { background: var(--dim) }
 @media (prefers-reduced-motion: no-preference) { .syncs.busy .ico { animation: turn 1s linear infinite } .syncs.done path { stroke-dasharray: 24; animation: draw .3s ease-out } } @keyframes turn { to { rotate: -360deg } } @keyframes draw { from { stroke-dashoffset: 24 } } @media (prefers-reduced-motion: reduce) { .syncs.busy { color: var(--main) } }
+#dropHint { position: fixed; inset: .75rem; z-index: 30; display: grid; place-items: center; padding: 1.25rem; text-align: center; border: 3px dashed var(--main); border-radius: var(--r); background: var(--bg); font-size: 1.375rem; font-weight: 700; pointer-events: none }   /* While a file is over the page */
 /* There is more above or below */
 .cue { position: fixed; z-index: 3; height: 2.5rem; display: grid; place-items: end center; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--bg) 85%); color: var(--dim) } .cue.shown { opacity: 1 } .cue .ico { width: 1.25rem; height: 1.25rem } .cue.up { place-items: start center; background: linear-gradient(var(--bg) 15%, transparent) } .cue.up .ico { transform: rotate(180deg) } @media (prefers-reduced-motion: no-preference) { .cue { transition: opacity .2s } } @media (forced-colors: active) { .cue { display: none } }
 dialog .cue.down { border-radius: 0 0 var(--r) var(--r) }
@@ -185,6 +186,7 @@ section { break-inside: avoid } .flow > section:first-child > h3 { margin-top: .
 .list { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .5rem .75rem; text-align: left; overflow-wrap: anywhere }
 @media (max-width: 17em) { .demo { flex-wrap: wrap } .list { grid-template-columns: auto minmax(0, 1fr) } .list span { grid-column: 1 / -1 } }
 
+@media (max-width: 20em) { header [data-act=full] { display: none } }
 @media (prefers-reduced-motion: reduce) { .grow .cell > *, .pop { animation: none } }
 @media (forced-colors: active) { .lines .cell:not(.mid), #track, .demo i, .day:not(.skip) { border: 1px solid } .tile.late, .block, .pic, #track i, .meter i, #eyes i, .demo .x, .day.done, .dot .mid::before { forced-color-adjust: none } #level b { forced-color-adjust: none; color: CanvasText }   /* High contrast paints a plate behind text, which would cover the word above */ }
 
@@ -382,10 +384,11 @@ addEventListener('appinstalled',() => { installer = null; installChanged() })
 let spins = false, spinning = 0, ticked = false, showTick = false, spinTimer
 function drawSpin() {
   for (const button of document.querySelectorAll('.syncs')) {
-    const sign = button.querySelector('.ico'), name = ticked ? 'good' : 'sync'
-    if (spinning && !button.matches('.busy')) sign.style.animationDelay = spinning-Date.now()+'ms' // One that was drawn again carries on.
-    button.classList.toggle('busy',!!spinning); button.classList.toggle('done',ticked)
-    if ((sign.dataset.sign || 'sync') !== name) { sign.dataset.sign = name; sign.innerHTML = iconPaths(name) }
+    const now = spinning ? 'busy' : ticked ? 'done' : ''
+    if ((button.dataset.now || '') === now) continue
+    button.dataset.now = now; button.classList.toggle('busy',!!spinning); button.classList.toggle('done',ticked)
+    // Each state gets an icon of its own, since some phones don't paint a change inside one that turned.
+    button.querySelector('.ico').outerHTML = icon(ticked ? 'good' : 'sync'); if (spinning) button.querySelector('.ico').style.animationDelay = spinning-Date.now()+'ms' // One that was drawn again carries on.
   }
 }
 function spin(on,now) {
@@ -1067,7 +1070,7 @@ const TABS = {
       + fold('Answers with several squares', keys('position2', 'position3', 'position4', 'vis1', 'vis2', 'vis3', 'vis4')) + fold('Answers in Cross', keys('visvis', 'visaudio', 'audiovis')) + fold('On the home screen', keys(...Object.keys(SHORTCUTS).filter(id => !INGAME.includes(id)))) }],
   sync: ['sync', 'Sync', () => `<div id="syncBox">${syncBox()}</div>` + grid(1, tile('plus', 'Add device', 'addDevice', 'Shows a code to scan or type on your other device'), link.key ? pair(tile('sync', 'Sync now', 'syncNow', 'This also happens by itself'), tile('close', 'Stop syncing', 'leave', 'This device keeps its games and settings, and so do the others')) : '')
     + (link.key && otherDevices().length ? '' : part('Join another device', `<div class="add"><input class="field" id="joinCode" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from the other device" aria-label="Code from the other device"${tip('joinCode')}>${button('camera', 'scan', 'Scan', 'round solid', 'Scan the code with the camera')}${button('right', 'join', 'Join', 'round solid')}</div>`))
-    + part('Backup', pair(tile('load', 'Load', 'import', 'Add games from a file'), tile('save', 'Save', 'export', 'Save the games of this user to a file'))) + (installer || installText('games') ? part('Install', installBox()) : '') + fold('Relay and key', `<label class="cap">Relay<input class="field" id="relay" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" value="${escapeHTML(link.relay)}"${tip('relay')}></label>${link.key ? grid(1, tile('key', 'Show key', 'showKey', 'Lets any device join at any time, also when all others are lost')) : ''}`)],
+    + (installer || installText('games') ? part('Install', installBox()) : '') + fold('Relay and key', `<label class="cap">Relay<input class="field" id="relay" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" value="${escapeHTML(link.relay)}"${tip('relay')}></label>${link.key ? grid(1, tile('key', 'Show key', 'showKey', 'Lets any device join at any time, also when all others are lost')) : ''}`)],
   more: ['user', 'More', () => part('User', grid(3, ...users().map(u => choice('user', 'radio', u, escapeHTML(u), u, u == user, 'user'))), `<div class="add"><input class="field" id="newUser" maxlength="30" placeholder="New user" aria-label="New user"${tip('newUser')}>${button('plus', 'addUser', 'Add user', 'round solid')}</div>`, pair(tile('trash', 'Delete games', 'wipe', 'Deletes every game of this user. Settings stay.', '', 'danger'), tile('trash', 'Delete user', 'dropUser', 'Deletes this user with their games and settings', '', 'danger')))
     + part('Habit', grid(1, 'habit', 'cue')) + part('Eye exercise', grid(1, 'eyePace', 'eyeTurns', tile('eye', 'Start', 'eyes', 'Follow the dot with your eyes, not your head'))) + part('App', grid(1, 'midnight', tile('trash', 'Reset app', 'reset', 'Erases all users, games and settings', '', 'danger')))] }
 let pairing, said = ''   // The code on screen, and the last thing the Sync tab said as { text, bad }
@@ -1088,7 +1091,7 @@ const installBox = () => installer ? grid(1, tile('phone', 'Install', 'install',
 const SHEETS = {
   code: ['', () => { const { code, url, video, text } = pairing ?? {}, qr = code && qrCode(url || code)
     return `${video ? '<div class="qr" id="camera"></div>' : ''}${qr ? `<div class="qr" role="img" aria-label="QR code">${qr}</div>` : ''}${code ? `<div class="coded"><output class="code">${escapeHTML(code)}</output>${button('copy', 'copy:' + (url ? 'url' : 'code'), 'Copy', 'round', url ? 'Copies a link that opens the app and joins' : 'Copies the code')}</div>` : ''}<p id="pairText" class="${code ? 'dim' : ''}" role="status">${escapeHTML(text ?? '')}</p>` }],
-  settings: ['Settings', () => TABS[tab][2](), () => (document.fullscreenEnabled ? button('full', 'full', 'Full screen') : '') + button(my.theme, 'theme', 'Theme: ' + my.theme)],
+  settings: ['Settings', () => TABS[tab][2](), () => (document.fullscreenEnabled ? button('full', 'full', 'Full screen') : '') + button(my.theme, 'theme', 'Theme: ' + my.theme) + button('load', 'import', 'Import', 'round', 'Add games from a file. You can also drop one anywhere on the page') + button('save', 'export', 'Export', 'round', 'Save the games of this user to a file')],
   stats: ['Statistics', () => { const played = today(), day = log.filter(g => g.at > Date.now() - 864e5).length, levels = log.filter(g => g.number == game.number).slice(-20).map(g => g.level), [up, down] = bounds(), h = habit()
     return `${disk.full ? '<p class="down">This browser isn’t saving your games. Before you close it, save them to a file in Settings, under Sync.</p>' : ''}<div class="halves"><section>${grid(3, stat(played.length, played.length == 1 ? 'game today' : 'games today'), stat(clock(total(played.map(g => g.seconds))), 'minutes today'), stat(levels.length ? average(levels).toFixed(1) : '–', 'average level'))}
     ${log.length ? grid(3, stat(h.run || '–', 'day streak'), stat(h.best, 'best streak'), stat(h.days, h.days == 1 ? 'day played' : 'days played')) + calendarHTML(upto(5).flatMap(i => dots(h, weekOf(h.day) - 4 + i, true)), `The last 5 weeks. ${plural(h.week, 'day')} played this week.`) + calendarKey('Played', 'Day off', 'Missed') + `<p class="dim">${h.need ? `${saves(h)} your ${h.keep}-day streak. ` : ''}${plural(h.left, 'day')} off left this week.</p>` : ''}</section>
@@ -1132,11 +1135,18 @@ function drawChart() {
 }
 const exportGames = () => saveFile('export.json', JSON.stringify(log))
 const pickFile = (accept, done, more) => Object.assign(document.createElement('input'), { type: 'file', accept, onchange() { done(this.files[0]) }, ...more }).click()
-const importGames = () => pickFile('.json', async file => {
-  let games = []; try { if (file.size < 2e7) games = validGames(JSON.parse(await file.text())) } catch {}
+async function loadGames(files) {
+  const games = []; for (const file of files) try { if (file.size < 2e7) games.push(...validGames(JSON.parse(await file.text()))) } catch {}
   if (!games.length) return alert(`There are no ${document.title} games in this file.`)
   addGames(games); update(); sheet('stats')
-})
+}
+const importGames = () => pickFile('.json', file => loadGames([file]))
+const dropText = 'Drop saved games', dropFiles = files => { if (!play && touring == null) return loadGames(files) }
+// Files can be dropped anywhere on the page. The app brings: dropFiles(files), and dropText, the hint that shows meanwhile.
+const dropHint = Object.assign(document.createElement('div'),{id:'dropHint',textContent:dropText})
+document.ondragover = e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(dropHint) } }
+document.ondragleave = e => { if (!e.relatedTarget) dropHint.remove() }
+document.ondrop = e => { dropHint.remove(); if (e.dataTransfer.files.length) { e.preventDefault(); return dropFiles([...e.dataTransfer.files]) } }
 function eyes() { $('sheet').close(); $('eyes').hidden = false; $('eyes').innerHTML = `<i style="animation-duration:${2 * on.eyePace}s;animation-iteration-count:${on.eyeTurns / 2}"></i>`; $('eyes').firstChild.onanimationend = closeEyes; stepSoon() }
 const cueBars = panel => ({ head: panel?.querySelector('header') })
 // A soft fade with a small arrow shows that there is more above or below. It sits against whatever bar is in the way.
