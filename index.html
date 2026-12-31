@@ -46,7 +46,7 @@ showTheme(); systemDark.onchange = () => showTheme()
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent } [hidden] { display: none !important }
 html { font-size: clamp(100%, 1.5vmin, 200%) }   /* Text grows on very large screens and never gets smaller than the browser's own size */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.4 system-ui, sans-serif }
-h1, h2 { font-size: 1.2rem; margin: 0; line-height: 1.2; overflow-wrap: anywhere } p { margin: var(--gap) 0 } :is(h3, .rule) { display: flex; align-items: center; gap: .75rem; margin: 1.25rem 0 .6rem; font-size: 1rem; font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: anywhere } :is(h3, .rule)::before, :is(h3, .rule)::after { content: ""; flex: 1; border-top: 1px solid var(--line) } h3 small { font-weight: 400 } small, .dim { color: var(--dim) } a { color: var(--main) } small { font-size: .875rem } .up { color: var(--up) } .down { color: var(--down) }
+h1, h2 { font-size: 1.2rem; margin: 0; line-height: 1.2; overflow-wrap: anywhere } p { margin: var(--gap) 0; text-wrap: pretty } :is(h3, .rule) { display: flex; align-items: center; gap: .75rem; margin: 1.25rem 0 .6rem; font-size: 1rem; font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: anywhere } :is(h3, .rule)::before, :is(h3, .rule)::after { content: ""; flex: 1; border-top: 1px solid var(--line) } h3 small { font-weight: 400 } small, .dim { color: var(--dim) } a { color: var(--main) } small { font-size: .875rem } .up { color: var(--up) } .down { color: var(--down) }
 .ico { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
 /* What you can press has an edge, information has a soft fill, and what is on or matters most is solid. A plain button or field looks like that without a class */
@@ -59,7 +59,7 @@ h1, h2 { font-size: 1.2rem; margin: 0; line-height: 1.2; overflow-wrap: anywhere
 .main, .tile:has(:checked), [aria-pressed=true] { background: var(--main); border-color: var(--main); color: var(--on-main) }
 .tile.wait { border-color: var(--hair); box-shadow: none; color: var(--dim) } .tile.good { background: var(--good); border-color: var(--good); color: #fff } .tile.bad { background: var(--bad); border-color: var(--bad); color: #fff }
 .panel { border-radius: var(--r); background: var(--fill) }
-.field { width: 100%; min-width: 0; height: 3rem; padding: 0 .9rem } ::placeholder { color: var(--dim); opacity: 1 }
+.field { width: 100%; min-width: 0; height: 3rem; padding: 0 .9rem } @media (pointer: coarse) { .field:not(button) { font-size: 1rem } }   /* An iPhone zooms the page for smaller fields */ ::placeholder { color: var(--dim); opacity: 1 }
 :focus-visible, .tile:has(:focus-visible) { outline: 3px solid var(--main); outline-offset: 2px } dialog:focus-visible { outline: 0 }
 button:disabled { opacity: .45; box-shadow: none; cursor: default }
 @media (hover: hover) { :is(button:enabled, .button, label.tile):hover { border-color: var(--main); box-shadow: inset 0 0 0 9rem color-mix(in srgb, currentColor 6%, transparent) } } :is(button:enabled, .button, label.tile):active { box-shadow: inset 0 0 0 9rem color-mix(in srgb, currentColor 14%, transparent) }
@@ -84,7 +84,7 @@ select { appearance: none; -webkit-appearance: none; padding-right: 2.25rem; bac
 
 /* Sheets. --wide is how wide one may get, and --dock what is taken at the bottom of the screen */
 dialog { width: min(var(--wide, 36rem), 100vw); max-width: none; max-height: calc(94dvh - var(--dock, 0px)); margin: auto; border: 1px solid var(--line); border-radius: 1rem; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)); background: var(--bg); color: inherit; text-align: center; overscroll-behavior: contain; scrollbar-width: thin } dialog::backdrop { background: var(--shade) } dialog:has(.tabs) { height: min(48rem, 94dvh - var(--dock, 0px)) }
-@media (max-width: 40em) { dialog { margin-bottom: var(--dock, 0px); border-width: 1px 0 0; border-radius: 1rem 1rem 0 0 } dialog:has(.tabs) { height: calc(94dvh - var(--dock, 0px)) } }
+@media (max-width: 40em) { :is(h3, .rule) { margin: .9rem 0 .45rem } dialog { margin-bottom: var(--dock, 0px); border-width: 1px 0 0; border-radius: 1rem 1rem 0 0 } dialog:has(.tabs) { height: calc(94dvh - var(--dock, 0px)) } }
 dialog header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: .6rem 0 .7rem }
 @media (max-height: 32em) { dialog header, .dialog-bar, .foot { position: static !important } }   /* There is no room for what stays put */
 .tabs :focus-visible { outline-offset: -3px; border-radius: var(--r2) } .tabs { display: flex; flex-wrap: wrap; margin-top: .5rem; border-bottom: 1px solid var(--hair) } .tabs button { flex: 1 0 2.75rem; display: grid; justify-items: center; gap: .3rem; padding: .5rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: .875rem; font-weight: 600; line-height: inherit; color: var(--dim); margin-bottom: 3px } .tabs :is([aria-current=true], [aria-selected=true]) { color: var(--main); margin: 0; border-bottom: 3px solid var(--main) }
@@ -98,7 +98,7 @@ dialog header { position: sticky; top: 0; z-index: 2; background: var(--bg); pad
 summary { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; cursor: pointer } summary::-webkit-details-marker { display: none } [open] > summary > .ico { transform: rotate(180deg) }
 /* The Sync buttons. They are dim until you add a device */
 .syncs { position: relative } .syncs.unset { color: var(--dim) } .syncs.done { color: var(--up) } .alert:not(.busy, .done)::after { content: ""; position: absolute; inset: .4rem .4rem auto auto; width: .7rem; height: .7rem; border-radius: 50%; background: var(--bad); border: 1px solid var(--bg); forced-color-adjust: none } .alert.away::after { background: var(--dim) }
-@media (prefers-reduced-motion: no-preference) { .syncs.busy .ico { animation: turn 1s linear infinite } .syncs.done path { stroke-dasharray: 24; animation: draw .3s ease-out } } @keyframes turn { to { rotate: -360deg } } @keyframes draw { from { stroke-dashoffset: 24 } } @media (prefers-reduced-motion: reduce) { .syncs.busy { color: var(--main) } }
+@media (prefers-reduced-motion: no-preference) { .syncs.busy .ico { animation: turn 1s linear infinite } } @keyframes turn { to { rotate: -360deg } } @media (prefers-reduced-motion: reduce) { .syncs.busy { color: var(--main) } }
 #dropHint { position: fixed; inset: .75rem; z-index: 30; display: grid; place-items: center; padding: 1.25rem; text-align: center; border: 3px dashed var(--main); border-radius: var(--r); background: var(--bg); font-size: 1.375rem; font-weight: 700; pointer-events: none }   /* While a file is over the page */
 /* There is more above or below */
 .cue { position: fixed; z-index: 3; height: 2.5rem; display: grid; place-items: end center; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--bg) 85%); color: var(--dim) } .cue.shown { opacity: 1 } .cue .ico { width: 1.25rem; height: 1.25rem } .cue.up { place-items: start center; background: linear-gradient(var(--bg) 15%, transparent) } .cue.up .ico { transform: rotate(180deg) } @media (prefers-reduced-motion: no-preference) { .cue { transition: opacity .2s } } @media (forced-colors: active) { .cue { display: none } }
@@ -108,11 +108,17 @@ dialog .cue.down { border-radius: 0 0 var(--r) var(--r) }
 #tour { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: inherit }
 #spot { position: absolute; border-radius: var(--r); box-shadow: 0 0 0 3px var(--main), 0 0 0 100vmax var(--shade); pointer-events: none } .unlit #spot { box-shadow: 0 0 0 100vmax var(--shade) } #card { pointer-events: auto; max-height: calc(100% - 1rem); overflow: auto; position: absolute; width: min(21rem, 100% - 1rem); padding: 1rem 1rem .6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--bg); text-align: center } #card p { margin: 0 0 .5rem }
 @media (forced-colors: active) { button:not(.round, .tabs button), .tile, .card, .solid, .panel { border: 1px solid } .main, .tile:has(:checked), [aria-pressed=true], .tile:is(.good, .bad), .qr { forced-color-adjust: none } }
+#notice{position:fixed;z-index:20;inset:max(.75rem,env(safe-area-inset-top)) .75rem auto;max-width:30rem;margin:auto;padding:.875rem 1.125rem;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:var(--r);font-weight:600;text-align:center;overflow-wrap:anywhere}
+#notice[data-error=true]{background:var(--bad);color:#fff}
+#notice button{display:inline;min-height:0;padding:.6875rem 2px;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+#notice a{color:inherit;pointer-events:auto}
+@media (prefers-reduced-motion: no-preference) { #notice { animation: notice .22s ease-out } } @keyframes notice { from { opacity: .3; translate: 0 -10px } }
+@media (forced-colors: active) { #notice { border: 2px solid } }
 
 /* Only here */
 :root {
   --c0: #0072b2; --c1: #d55e00; --c2: #56b4e9; --c3: #f0e442; --c4: #e69f00; --c5: #009e73; --c6: #cc79a7; --c7: var(--ink);   /* Okabe-Ito colours, which stay distinct for colour-blind players. The first four are the easiest to tell apart */ }
-body { min-height: 100dvh; display: grid; padding: var(--edge) }
+body { min-height: 100dvh; display: grid; padding: var(--edge) } p { text-wrap: balance }
 :where(.flow, .halves, section, [data-for], #chart, details) > * + * { margin-top: var(--gap) } footer { font-size: 1rem; margin: 1rem 0 var(--gap); padding-top: .75rem; border-top: 1px solid var(--hair) }
 .tile input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer } .tile .pic { width: 1.7rem }
 #cover .ico { width: 50%; height: 50%; fill: currentColor }
@@ -182,7 +188,7 @@ section { break-inside: avoid } .flow > section:first-child > h3 { margin-top: .
 @container (max-width: 22.4rem) { #home > .bar .tile { padding: 0 .5rem } }   /* Five controls in one row on narrow phones */
 #chart svg { display: block; width: 100%; font-size: 12px; fill: var(--dim) }
 .meter, .log { display: grid; align-items: center; text-align: left; font-variant-numeric: tabular-nums } .meter { grid-template-columns: 1.6rem minmax(0, 6.5rem) minmax(1rem, 1fr) 3rem; overflow-wrap: anywhere; gap: .5rem; min-height: 2.2rem } .meter i { height: .6rem; border-radius: var(--r); background: linear-gradient(90deg, var(--main) var(--p), var(--hair) 0) } .log { grid-template-columns: 2.5rem minmax(0, 1fr) auto 4.5rem; overflow-wrap: anywhere } .log > * { padding: .4rem 0; border-bottom: 1px solid var(--hair) } :is(.meter, .log) b { text-align: right }
-.demo { display: flex; align-items: start; gap: 1rem; text-align: left } .demo + .demo { padding-top: var(--gap); border-top: 1px solid var(--hair) } .demo > :first-child { flex: none; width: 3.5rem } .demo .ico { width: 1.2rem; height: 1.2rem; margin: 0 .1rem 0 .4rem; vertical-align: -.25rem } .demo .grid { --gap: .3rem; --min: 0px; width: 100% } .demo i { aspect-ratio: 1; border-radius: var(--r2); box-shadow: inset 0 0 0 1px var(--line) } .demo .x { background: var(--c0) } .demo p { margin: 0 0 .3rem } .demo .tile { display: inline-grid; min-height: 0; padding: .3rem .5rem; margin-right: .3rem }
+.demo { display: flex; align-items: start; gap: 1rem; text-align: left } .demo + .demo { padding-top: var(--gap); border-top: 1px solid var(--hair) } .demo > :first-child { flex: none; width: 3.5rem } .demo .ico { width: 1.2rem; height: 1.2rem; margin: 0 .1rem 0 .4rem; vertical-align: -.25rem } .demo .grid { --gap: .3rem; --min: 0px; width: 100% } .demo i { aspect-ratio: 1; border-radius: var(--r2); box-shadow: inset 0 0 0 1px var(--line) } .demo .x { background: var(--c0) } .demo p { margin: 0 0 .3rem } .demo .tile { display: inline-grid; min-height: 0; padding: .1rem .4rem; margin-left: .3rem }
 .list { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .5rem .75rem; text-align: left; overflow-wrap: anywhere }
 @media (max-width: 17em) { .demo { flex-wrap: wrap } .list { grid-template-columns: auto minmax(0, 1fr) } .list span { grid-column: 1 / -1 } }
 
@@ -198,12 +204,13 @@ section { break-inside: avoid } .flow > section:first-child > h3 { margin-top: .
 <dialog id="sheet" tabindex="-1"></dialog>
 <div id="eyes" hidden></div>
 <div id="say" class="sr" role="status"></div>
+<div id="notice" role="status" hidden></div>
 <div id="tour" popover="manual"></div>
 <div id="tip" popover="manual" role="tooltip"></div>
 
 <script>
 // The code this app shares with the other one. It comes first, since it is used while the rest starts
-const appName = 'nback', syncRelay = () => link.relay, syncFailing = () => fails == 1 && /relay/i.test(trouble)
+const appName = 'nback', syncRelay = () => link.relay, syncFailing = () => syncFails == 1 && /relay/i.test(syncError)
 const through = (data,stream) => new Response(new Blob([data]).stream().pipeThrough(stream))
 function toBase64(bytes) {
   if (bytes.toBase64) return bytes.toBase64()
@@ -265,6 +272,9 @@ function ago(at) {
   const minutes = Math.round((Date.now()-at)/6e4)
   return minutes < 1 ? 'just now' : minutes < 60 ? plural(minutes,'minute')+' ago' : minutes < 1440 ? plural(Math.round(minutes/60),'hour')+' ago' : new Date(at).toLocaleDateString([],{month:'short',day:'numeric'})
 }
+// Some browser errors, such as Firefox's storage ones, have a name but no message.
+const why = error => error?.message || error?.name || 'unknown error'
+const reason = error => why(error).replace(/\.$/,'') // For the middle of a sentence.
 // Line drawings on a grid of 24 by 24. Each app adds its own to these. In a pair, the second part is filled.
 const ICONS = {
   camera:'M3.5 7.5h4l1.5-3h6l1.5 3h4v12h-17zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7', close:'M6 6l12 12M18 6L6 18', plus:'M5 12h14M12 5v14',
@@ -282,7 +292,8 @@ const ICONS = {
 }
 const iconPaths = name => { const [line,filled] = [ICONS[name]].flat(); return `<path d="${line}"/>`+(filled ? `<path d="${filled}" fill="currentColor"/>` : '') }
 const icon = (name,style='') => `<svg class="ico${style && ' '+style}" viewBox="0 0 24 24" aria-hidden="true">${iconPaths(name)}</svg>`
-// Full screen, sound and files.
+// The window on top, full screen, sound and files.
+const openedDialog = () => [...document.querySelectorAll('dialog[open]')].at(-1)
 const swapFullScreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
 let speaker
 function openSpeaker() { speaker ??= new AudioContext(); speaker.resume()?.catch(() => {}); return speaker } // Browsers allow sound only after a tap or a key.
@@ -294,7 +305,7 @@ function saveFile(name,text) {
 async function copyText(text) {
   try { return await navigator.clipboard.writeText(text) } catch {}
   const box = Object.assign(document.createElement('textarea'),{value:text}), before = document.activeElement
-  ;([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(box); box.select(); document.execCommand('copy'); box.remove(); before?.focus()
+  ;(openedDialog() || document.body).append(box); box.select(); document.execCommand('copy'); box.remove(); before?.focus()
 }
 // A card of the tour: everything goes dark except the part it explains. `box` is a manual popover.
 // `around` is what stays lit, if that is more than the target. With `free`, what is lit can be pressed. Without a target, the card sits in the middle.
@@ -471,9 +482,19 @@ async function openLine(own,other) {
   } catch (error) {
     if (!spare.length || navigator.onLine === false) throw error
     line = await connect(spare,true,8000).catch(() => { throw error })
-    const now = line; setTimeout(() => { if (line === now && !document.hidden) syncSoon(0) },61000) // Then the usual one is tried again.
-    return line
+    tryUsual(line); return line
   }
+}
+// Tries the usual relay every minute, while the one that stands in goes on.
+function tryUsual(now) {
+  setTimeout(async () => {
+    if (line !== now) return
+    const usual = !document.hidden && await connect(relayURLs(syncRelay()),false,8000).catch(() => {})
+    await syncing?.catch(() => {})
+    if (line !== now) return usual && usual.close()
+    if (!usual) return tryUsual(now)
+    hangUp(); line = usual; syncSoon(0,true)
+  },61000)
 }
 // Does something with the usual relay, or with one that stands in if it answers but then fails.
 async function withLine(work) {
@@ -516,7 +537,7 @@ async function connect(urls,spare,ms) {
   const send = async event => { if (!up()) throw gone(); return Promise.any(there().map(server => put(server,event))).catch(error => { throw error.errors[0] }) }
   const self = {
     send,up,spare,lanes:() => lanes,all:() => !spare && there().length === urls.length,
-    fit:() => up() && of === syncRelay() && (!spare && relays.length === urls.length && relays.every(server => server.connected) || Date.now()-made < 60000), // One that is missing is tried again after a minute.
+    fit:() => up() && of === syncRelay() && (spare || relays.length === urls.length && relays.every(server => server.connected) || Date.now()-made < 60000), // One that is missing is tried again after a minute.
     close:() => pool.destroy(),
     // The newest event at each label. With `heal`, a relay that missed some gets them from the others.
     async get(filter,heal) {
@@ -533,16 +554,18 @@ async function connect(urls,spare,ms) {
   }
   return self
 }
-// Deletes everything the relays hold under a key. Returns when.
-async function emptyKey(server,key) {
-  const old = keyOwner(key), {newest} = await server.get({authors:[old.pubkey]}), ids = [...newest.values()].map(event => event.id), stamp = nextStamp(...[...newest.values()].map(event => event.created_at))
+// Deletes everything the relays hold under a key, except at the label `keep`. Not every relay deletes when asked, but each keeps only the newest event at a label, so with `wipe` an empty one takes its place first.
+async function emptyKey(server,key,{wipe=true,keep}={}) {
+  const old = keyOwner(key), {newest} = await server.get({authors:[old.pubkey]}); newest.delete(keep)
+  const ids = [...newest.values()].map(event => event.id), stamp = nextStamp(...[...newest.values()].map(event => event.created_at))
+  const labels = wipe ? [...newest.keys()] : []
+  await Promise.all(Array.from({length:4},async () => { for (let label; (label = labels.pop()) !== undefined;) { const event = old.signEvent({kind:syncKind,created_at:stamp,tags:[['d',label]],content:''}); sentIds.add(event.id); await server.send(event).then(() => ids.push(event.id),() => {}) } })) // One that something newer just replaced doesn't stop the rest.
   for (let i = 0; i < ids.length; i += 200) await server.send(old.signEvent({kind:5,created_at:stamp,tags:[['k',String(syncKind)],...ids.slice(i,i+200).map(id => ['e',id])],content:''}))
-  return stamp
 }
 // Once the usual relay has it all again, nothing stays with the others. What was sent there also says that it ends in a week. Returns whether it worked.
 async function emptyBackups(key) {
   let server
-  try { server = await connect(relayURLs(backupRelays),true,8000); await emptyKey(server,key); return true } catch { return false } finally { server?.close() }
+  try { server = await connect(relayURLs(backupRelays),true,8000); await emptyKey(server,key,{wipe:false}); return true } catch { return false } finally { server?.close() }
 }
 // A device that slept often has a dead connection that still looks open. Call this when the page hides or shows.
 // The app also brings: syncOn(), syncPending() (whether a change still has to go out), syncing and syncNow().
@@ -553,6 +576,194 @@ function wakeLine() {
   if (!line?.fit()) syncSoon(100)
 }
 addEventListener('online',() => { if (!syncing) hangUp(); syncSoon(500) })
+// When to sync: right after each change, when something arrives, when you come back and every five minutes. One sync at a time, and one tab at a time.
+// The app brings: syncOn(), syncRound(asked) (does one sync and returns whether anything moved), syncWaits(asked) (whether now is a bad time), syncPause (how long a change waits, in ms),
+// changedHere() (called at each change), showSync(), syncEnded() and useKey(''), which stops syncing. An error with moved:true means this device may no longer sync.
+let syncTimer, syncing = null, syncAgain = false, syncDue = false, syncFails = 0, syncError = '', syncedAt = 0, syncAt = 0, syncRoom = 8, syncRoomAt = 0
+const syncPending = () => syncDue
+// After a few in a row only every two seconds. The app takes 1 from syncRoom when it sends.
+function syncSoon(ms=syncPause,heard=false) {
+  if (!syncOn()) return
+  if (!heard) changedHere()
+  const now = Date.now()
+  syncRoom = Math.min(8,syncRoom+(now-syncRoomAt)/2000); syncRoomAt = now
+  const wait = document.hidden ? 0 : Math.max(ms,!heard && syncRoom < 1 ? (1-syncRoom)*2000 : 0)
+  if (syncDue && syncAt <= now+wait) return
+  clearTimeout(syncTimer); syncDue = true; syncAt = now+wait
+  syncTimer = setTimeout(() => syncNow(),wait)
+}
+// If only the connection broke, it tries once more with a new one. A backup relay would keep this device apart from the others for a minute.
+async function syncTwice(asked) {
+  try { return await syncRound(asked) }
+  catch (error) {
+    if (syncFails || error.moved || line?.up() || navigator.onLine === false || error.message === 'Cannot reach the relay') throw error
+    keepMemory(); hangUp(); await sleep(300)
+    if (!syncOn()) throw error
+    return syncRound(asked)
+  }
+}
+async function syncNow(asked=false) {
+  if (!syncOn()) return
+  clearTimeout(syncTimer); syncDue = false
+  if (syncing) { if (!asked) { syncAgain = true; return syncing } spin(true,true); await syncing; return syncNow(true) }
+  if (syncWaits(asked)) return
+  syncing = inTurn(async () => {
+    try {
+      showTick = await syncTwice(asked) || asked
+      syncFails = 0; syncError = ''; syncedAt = Date.now()
+    } catch (error) {
+      if (!error.moved && !syncOn()) return // Turned off meanwhile, and that said why.
+      keepMemory(); hangUp()
+      if (error.moved) useKey('')
+      // Said once if you asked. Then it tries again by itself: after 10 seconds, 20, 40, then every minute. Not all devices at the same moment.
+      syncError = reason(error); showTick = syncAgain = false; if (asked || error.moved) notice('Not synced: '+syncError+'.',true)
+      if (syncOn()) { syncFails++; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(),syncFailing() && backups().length ? 300 : Math.min(6e4,5000*2**Math.min(syncFails,4))*(.7+Math.random()*.3)) }
+    } finally { syncing = null; spin(false); syncEnded(); showSync(); if (syncAgain) { syncAgain = false; syncSoon() } }
+  })
+  spin(true,asked); showSync()
+  return syncing
+}
+// What arrives waits until your finger is up. Otherwise it could redraw what you are pressing, and the tap would be lost.
+let pressedUntil = 0
+for (const [type,ms] of [['pointerdown',10000],['pointerup',100],['pointercancel',100]]) addEventListener(type,() => { pressedUntil = Date.now()+ms },{capture:true,passive:true})
+async function fingerUp() { while (Date.now() < pressedUntil && !document.hidden) await sleep(30) }
+// A phone can pause a tab in the middle of a sync, so one that gives no sign of life for 20 seconds loses its turn.
+async function inTurn(job) {
+  if (!navigator.locks?.request) return job()
+  const key = appName+'-beat', beat = () => { try { localStorage.setItem(key,Date.now()) } catch {} }, beatAt = () => { try { return Number(localStorage.getItem(key)) } catch { return 0 } }
+  for (let tries = 0, work; ; tries++) {
+    const steal = tries > 3 && !(Date.now()-beatAt() < 20000)
+    try {
+      await navigator.locks.request(appName+'-sync',steal ? {steal} : {ifAvailable:true},lock => {
+        if (!lock) return
+        const timer = setInterval(beat,5000)
+        beat(); return work = job().finally(() => { clearInterval(timer); try { localStorage.removeItem(key) } catch {} })
+      })
+    } catch (error) { if (error.name !== 'AbortError') throw error } // Another tab took over. What this one began still ends well.
+    if (work) return work
+    await sleep(500)
+  }
+}
+document.addEventListener('visibilitychange',wakeLine)
+for (const type of ['online','offline']) addEventListener(type,() => showSync())
+setInterval(() => { if (document.hidden) return; showSync(); if (syncedAt && !syncError) if (Date.now()-syncedAt > 3e5) syncNow(); else checkLine() },15000)
+// One sync: read what is new, join it, then send each group that says something else here than there.
+// The app brings: keyNow(), syncFilter(owner) and syncTags(owner) (which events are its own), syncMargin (how far back it looks for what came late, in seconds), backupsHoldAll (whether backup relays get everything, or only changes),
+// placeOf(connection) (what this device last saw there: {newest,checked,partly,seen:{label:[id,time,checksum]}}), syncStep(true,done,total), syncMet(connection,owner) (called after the first sync over a connection),
+// joinEvents(owner,[[label,event]],again,place), which stores what came, then counts it as seen and returns whether that changed anything,
+// and dueGroups(owner,connection,place): [{label,sum,stage,value,split,sent}], or nothing if it had to read more first. A stage waits for the one before. value() is what to send, or nothing if the same is there already. split() is for what is too large: 'again' if it now goes in smaller parts, 'skip' to leave it out. sent(event) is called once it's there.
+const sentIds = new Set() // The events this device sent.
+let emptiedAt = 0
+async function syncOnce(asked) {
+  const key = keyNow(), owner = keyOwner(key), from = syncFilter(owner), refused = new Set()
+  let received = false, sent = 0, now, place
+  for (let round = 0; ; round++) {
+    // You answer faster than it sends, or another device does. That isn't a failure, so it goes on right after this.
+    if (round > 6) { if (!sent && !received) throw Error('Other devices are syncing a lot. Trying again soon'); syncAgain = true; break }
+    now = await openLine(); if (keyNow() !== key) return {received,sent}
+    place = placeOf(now)
+    const {heard} = now
+    if (!heard) {
+      now.heard = new Map(); now.behind = true
+      now.listen({...from,since:Math.min(place.newest || Infinity,nextStamp())-120},event => { 
+        const label = tagOf(event,'d'); if (event.pubkey !== owner.pubkey || !label || sentIds.has(event.id) || placeOf(now).seen[label]?.[0] === event.id) return
+        now.heard.set(event.id,event); if (!now.behind) syncSoon(Date.now()-syncedAt < 1000 ? 300 : 20,true) // The first read takes along what comes before it.
+      })
+    }
+    let events = []
+    // An open connection has told of everything already, unless it was quiet for a while. Then it may be dead, or have missed something.
+    let full = memory.joining || !place.newest || Date.now()-place.checked > 6048e5 || place.partly && now.all()
+    if (now.behind || !round && (full || asked || Date.now()-now.read > 3e5)) {
+      if (now.spare && !backupsHoldAll && !place.newest) throw Error('Cannot reach the relay')
+      let {newest,sure} = await now.get({...from,...(!full && {since:place.newest-syncMargin})},true)
+      if (!full && !newest.size && (!now.spare || backupsHoldAll)) { full = true; ({newest,sure} = await now.get(from,true)) } // Not even the last one is there, so the relay lost things.
+      if (memory.joining && !newest.size && !sure) throw Error('Cannot reach the relay')
+      if (full) {
+        // What a relay lost is sent again.
+        if (sure || now.spare && backupsHoldAll) for (const [label,[id,at]] of Object.entries(place.seen)) if (id && !(newest.get(label)?.created_at >= at)) delete place.seen[label]
+        place.checked = Date.now(); if (sure) place.partly = false
+      }
+      // It may hold something else than this device believes, if only a backup relay got the last one, or in the same second. Then it's compared and sent again.
+      for (const [label,event] of newest) { const [id,at] = place.seen[label] || []; if (id && id !== event.id && !(event.created_at > at)) delete place.seen[label] }
+      events = [...newest.values()]; now.behind = false; now.read = now.checked = Date.now()
+    }
+    // Another device was faster with these.
+    if (refused.size) { events.push(...(await now.get({authors:[owner.pubkey],'#d':[...refused]})).newest.values()); refused.clear() }
+    events = [...new Map([...events,...now.heard.values()].map(event => [event.id,event])).values()].filter(event => place.seen[tagOf(event,'d')]?.[0] !== event.id && !sentIds.has(event.id)).sort(newestFirst).reverse(); now.heard.clear()
+    if (keyNow() !== key) return {received,sent}
+    if (await joinEvents(owner,events.map(event => [tagOf(event,'d'),event]),false,place)) received = true
+    if (keyNow() !== key) return {received,sent}
+    sayDevice(216e5); keepMemory() // Four times a day.
+    const due = await dueGroups(owner,now,place)
+    if (keyNow() !== key) return {received,sent}
+    if (!due) { received = true; continue }
+    if (!due.length) { if (now.heard.size) continue; break }
+    const start = Math.max(place.newest-syncMargin+600,nextStamp()), sending = new Set(), settle = async room => { while (sending.size > room) await Promise.race(sending); if (failed) throw failed }
+    let count = 0, done = 0, failed, kept = Date.now()
+    const post = async ({label,sum,sent:after},event) => {
+      try {
+        if (event) {
+          sentIds.add(event.id); await now.send(event); sent++
+          place.seen[label] = [event.id,event.created_at,null]; place.newest = Math.max(place.newest,event.created_at); after?.(event)
+          place.partly ||= !now.all(); memory.spared ||= now.spare // A relay that is away missed this.
+        }
+        (place.seen[label] ||= ['',0,null])[2] = sum
+      } catch (error) { if (/replaced|newer/i.test(error.message)) { delete place.seen[label]; refused.add(label) } else failed ||= error }
+      syncStep(true,++done,due.length)
+      if (Date.now()-kept > 2000) { kept = Date.now(); keepMemory() }
+    }
+    try {
+      for (const [i,group] of due.entries()) {
+        const value = group.value()
+        let event
+        if (value) {
+          if (!count) { syncStep(true,0,due.length); syncRoom = Math.max(0,syncRoom-1) }
+          // Ten to a second, so a relay can hand them out in parts.
+          try { event = await sealEvent(owner,group.label,value,Math.max(start+Math.floor(count++/10),(place.seen[group.label]?.[1] || 0)+1),[...syncTags(owner),...(now.spare ? [endsIn(604800)] : [])]) }
+          catch (error) { const next = error.large && group.split?.(); if (!next) throw error; if (next === 'again') break; continue }
+        }
+        await settle(i && group.stage !== due[i-1].stage ? 0 : now.lanes()-1)
+        const work = post(group,event).finally(() => sending.delete(work)); sending.add(work)
+      }
+      await settle(0)
+    } finally { await Promise.allSettled(sending) }
+    if (keyNow() !== key) return {received,sent}
+    keepMemory()
+  }
+  keepMemory()
+  if (memory.spared && now.all() && !place.partly && Date.now()-emptiedAt > 6e5) {
+    emptiedAt = Date.now()
+    emptyBackups(key).then(done => { if (!done || keyNow() !== key) return; memory.spared = false; if (backupsHoldAll) memory.spare = newPlace(); keepMemory() })
+  }
+  if (!now.met) { now.met = true; syncMet(now,owner) }
+  return {received,sent}
+}
+// A relay can stop telling what is new while the connection still looks open. So once a minute it is asked for anything newer, which is usually nothing. If it kept something back, a new connection reads it.
+async function checkLine() {
+  const now = line, key = keyNow()
+  if (!now?.heard || now.behind || syncing || Date.now()-now.checked < 6e4) return
+  now.checked = Date.now()
+  const silent = await now.get({...syncFilter(keyOwner(key)),since:placeOf(now).newest+1}).then(({newest}) => [...newest].some(([label,{id}]) => !sentIds.has(id) && !now.heard.has(id) && placeOf(now).seen[label]?.[0] !== id),() => true)
+  await syncing; if (silent && line === now && keyNow() === key) { hangUp(); syncSoon(0,true) }
+}
+const newPlace = () => ({newest:0,checked:0,partly:false,seen:{}})
+// Tells the others that this device is still there, unless it did lately.
+function sayDevice(after) { if (Date.now()-(memory.devices[memory.device]?.at || 0) > after) memory.devices[memory.device] = {name:deviceName(),at:Date.now()} }
+// All messages go through this one notice. It hops into whichever window is open, since nothing behind a window can be read.
+// The app brings noticeButtons {label:action}: a [label] in a message becomes that button. It has an element #notice.
+let noticeTimer, noticeIsNew = false
+const noticeBox = () => document.getElementById('notice')
+function notice(message,error=false,link='') {
+  const box = noticeBox()
+  ;(openedDialog() || document.body).append(box)
+  box.replaceChildren(...message.split(/\[(.+?)\]/).map((part,i) => i%2 ? Object.hasOwn(noticeButtons,part) ? Object.assign(document.createElement('button'),{textContent:part,onclick:() => noticeButtons[part]()}) : `[${part}]` : part),link)
+  box.dataset.error = error; box.role = error ? 'alert' : 'status'; box.hidden = false
+  clearTimeout(noticeTimer); noticeIsNew = !!box.querySelector('button,a'); if (!error && !noticeIsNew) noticeTimer = setTimeout(() => box.hidden = true,Math.max(4000,80*message.length))
+}
+// The first Tab goes to a message's own buttons, if it has any.
+document.addEventListener('keydown',e => { if (e.key === 'Tab' && noticeIsNew && !noticeBox().hidden) { e.preventDefault(); noticeIsNew = false; noticeBox().querySelector('button,a').focus() } })
+for (const type of ['pointerdown','keydown']) document.addEventListener(type,e => { if (e.key === 'Escape' || e.key !== 'Tab' && !noticeBox().contains(e.target)) noticeBox().hidden = true })
+document.addEventListener('close',e => { if (e.target.contains(noticeBox())) (openedDialog() || document.body).append(noticeBox()) },true)
 // Two 32-bit numbers that tell texts apart quickly. practice.py works them out the same way, so change both together.
 function checksum(text) {
   let a = 5381, b = 52711
@@ -585,6 +796,7 @@ const codePattern = /^((?:[\s-]*[a-tv-z\d]){16})(?![a-z\d])(.*)$/i, keyPattern =
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),byte => codeLetters[byte&31]).join('')
 const plainCode = text => text.replace(/[\s-]/g,'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1'), dashed = text => plainCode(text).replace(/.{4}(?=.)/g,'$&-')
 const relayAfter = () => syncRelay() === defaultRelay ? '' : ' '+syncRelay(), codeText = code => dashed(code)+relayAfter()
+const pairHow = 'Press Sync on your other device' // There it can be scanned or typed.
 // A code can come as it is, with relays after it, or in a link to this app.
 const codeIn = text => { try { return decodeURIComponent(/#join=(.+)/.exec(text)?.[1] ?? '') || text } catch { return text } }
 // What was typed, scanned or pasted, as {key,relays} for a sync key or {code,relays} for a device code.
@@ -632,6 +844,14 @@ async function takeKey(code) {
 // The other devices that sync with this one, without those that nobody used for three months.
 const otherDevices = () => Object.entries(memory.devices).filter(([id,d]) => id !== memory.device && d && !d.out && d.at > Date.now()-90*864e5).sort(([,a],[,b]) => b.at-a.at)
 const deviceHTML = (name,note,button='') => `<div class="device"><div>${escapeHTML(name)}<small>${note}</small></div>${button}</div>`
+// The app brings lostHint, what to do if a device was lost.
+const devicesHTML = (online=() => false) => deviceHTML(deviceName(),'This device')+otherDevices().map(([id,{name,at}]) => deviceHTML(name,online(id) ? '<span class="online">Open now</span>' : 'Last seen '+ago(at),
+  `<button type="button" class="round danger" data-act="removeDevice:${escapeHTML(id)}" aria-label="Remove ${escapeHTML(name)}" title="Remove ${escapeHTML(name)}">${icon('trash')}</button>`)).join('')
+function removeDevice(id) {
+  const {name,at} = memory.devices[id]
+  if (!confirm(`Remove ${name}? It stops syncing the next time it connects, and keeps what it has. ${lostHint}`)) return
+  memory.devices[id] = {name,at:Math.max(Date.now(),at+1),out:true}; keepMemory(); showSync(); syncSoon(0)
+}
 // The camera reads a code right here. The text of a QR code in a picture or a video, if there is one.
 function readQR(source,width,height,most=900) {
   library('jsQR','qrReader')
@@ -799,7 +1019,7 @@ function valid(key, value, other = SET[key][1]) {
   const list = Array.isArray(value) ? value.filter(v => Object.hasOwn(extra, v)) : []; return list.length ? list : other
 }
 // A saved game is kept only if every field is what the app would have written
-const validGames = list => (Array.isArray(list) ? list : []).filter(g => g && typeof g == 'object' && [g.at, g.score, g.count, g.seconds, ...Object.values(g.parts ??= {})].every(v => Number.isFinite(v) && v >= 0) && Number.isInteger(g.number) && decode(g.number) && g.at > 0 && g.at < 9e12 && g.score <= 100 && Number.isInteger(g.level) && g.level > 0 && g.level < 100)
+const validGames = list => (Array.isArray(list) ? list : []).filter(g => g && typeof g == 'object' && [g.at, g.score, g.count, g.seconds, ...Object.values(g.parts ??= {})].every(v => Number.isFinite(v) && v >= 0) && Number.isInteger(g.number) && decode(g.number) && g.at > 1e12 && g.at < 9e12 && g.score <= 100 && Number.isInteger(g.level) && g.level > 0 && g.level < 100)
 
 // State. user is who plays, my their saved settings, on the settings in force and log their past games as { at, number, level, score, manual, count, seconds, parts }
 // Also game, the decoded game number, and plan, the level and length of the next game
@@ -1002,7 +1222,7 @@ async function start() {
 }
 function drawGame() {
   const { asks, by, pictures } = play, math = has('m'), pads = asks.filter(q => !q.math), half = math ? pads.length : Math.ceil(pads.length / 2)
-  const pad = q => `<button class="pad tile wait" id="pad-${q.id}" data-down="press:${q.id}" aria-label="${q.name}">${q.item == null ? '' : by == 'color' ? block(q.item) : picture(pictures[q.item])}${q.pics}${q.item == null ? `<span>${q.label}</span>` : ''}<kbd>${escapeHTML(keyName(on[q.id]))}</kbd><kbd class="alt">${math ? '' : escapeHTML(keyName(on[q.id + 'Alt']))}</kbd>${icon('good', 'mark m1')}${icon('close', 'mark m2')}${icon('late', 'mark m3')}</button>`
+  const pad = q => `<button class="pad tile wait" id="pad-${q.id}" data-down="press:${q.id}" aria-label="${q.name}" aria-keyshortcuts="${[on[q.id], !math && on[q.id + 'Alt']].filter(Boolean).map(key => escapeHTML(keyName(key))).join(' ')}">${q.item == null ? '' : by == 'color' ? block(q.item) : picture(pictures[q.item])}${q.pics}${q.item == null ? `<span>${q.label}</span>` : ''}<kbd aria-hidden="true">${escapeHTML(keyName(on[q.id]))}</kbd><kbd class="alt" aria-hidden="true">${math ? '' : escapeHTML(keyName(on[q.id + 'Alt']))}</kbd>${icon('good', 'mark m1')}${icon('close', 'mark m2')}${icon('late', 'mark m3')}</button>`
   $('home').hidden = true; $('game').hidden = false; $('game').className = on.labels ? '' : 'quiet'; $('game').style.setProperty('--rows', math ? 5 : half)
   $('game').innerHTML = `<h1 class="sr">${game.name}</h1><div id="top">${button('close', 'stop', 'Stop', 'round', 'Stop. This game won’t be saved.')}<div id="track"><i></i></div>${button('pause', 'pause', 'Pause', 'round', keyed('Pause', 'kPause'))}</div>
     <div id="space"><div id="board" class="${on.lines ? 'lines' : ''} ${on.dot && has('p') ? 'dot' : ''} ${on.animate ? 'grow' : ''}">${upto(9).map(i => `<div class="cell ${i == 4 ? 'mid' : ''}"></div>`).join('')}${button('play', 'pause', 'Resume', 'round main', keyed('Resume', 'kPause'), 'id="cover"')}</div></div>
@@ -1068,37 +1288,36 @@ const TABS = {
   keys: ['keyboard', 'Keys', () => { const keys = (...ids) => grid('4;--min:6rem', ...ids)
     return part('Answers', '<p class="dim">With the second keys, one hand on the number pad can play. In Math modes the digits type the answer.</p>', keys('position1', 'color', 'image', 'audio', 'audio2')) + part('During a game', keys(...INGAME))
       + fold('Answers with several squares', keys('position2', 'position3', 'position4', 'vis1', 'vis2', 'vis3', 'vis4')) + fold('Answers in Cross', keys('visvis', 'visaudio', 'audiovis')) + fold('On the home screen', keys(...Object.keys(SHORTCUTS).filter(id => !INGAME.includes(id)))) }],
-  sync: ['sync', 'Sync', () => `<div id="syncBox">${syncBox()}</div>` + grid(1, tile('plus', 'Add device', 'addDevice', 'Shows a code to scan or type on your other device'), link.key ? pair(tile('sync', 'Sync now', 'syncNow', 'This also happens by itself'), tile('close', 'Stop syncing', 'leave', 'This device keeps its games and settings, and so do the others')) : '')
-    + (link.key && otherDevices().length ? '' : part('Join another device', `<div class="add"><input class="field" id="joinCode" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from the other device" aria-label="Code from the other device"${tip('joinCode')}>${button('camera', 'scan', 'Scan', 'round solid', 'Scan the code with the camera')}${button('right', 'join', 'Join', 'round solid')}</div>`))
+  sync: ['sync', 'Sync', () => `<div id="syncBox">${syncBox()}</div>` + grid(1, tile('plus', 'Add device', 'addDevice', 'Shows a code to scan or type on your other device'), link.key ? pair(tile('sync', 'Sync now', 'syncHome', 'This also happens by itself'), tile('close', 'Stop syncing', 'leave', 'This device keeps its games and settings, and so do the others')) : '')
+    + (link.key && otherDevices().length ? '' : part('Join another device', `<div class="add"><input class="field" id="joinCode" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Device code" aria-label="Code from the other device"${tip('joinCode')}>${button('camera', 'scan', 'Scan', 'round solid', 'Scan the code with the camera')}${button('right', 'join', 'Join', 'round solid')}</div>`))
     + (installer || installText('games') ? part('Install', installBox()) : '') + fold('Relay and key', `<label class="cap">Relay<input class="field" id="relay" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" value="${escapeHTML(link.relay)}"${tip('relay')}></label>${link.key ? grid(1, tile('key', 'Show key', 'showKey', 'Lets any device join at any time, also when all others are lost')) : ''}`)],
   more: ['user', 'More', () => part('User', grid(3, ...users().map(u => choice('user', 'radio', u, escapeHTML(u), u, u == user, 'user'))), `<div class="add"><input class="field" id="newUser" maxlength="30" placeholder="New user" aria-label="New user"${tip('newUser')}>${button('plus', 'addUser', 'Add user', 'round solid')}</div>`, pair(tile('trash', 'Delete games', 'wipe', 'Deletes every game of this user. Settings stay.', '', 'danger'), tile('trash', 'Delete user', 'dropUser', 'Deletes this user with their games and settings', '', 'danger')))
     + part('Habit', grid(1, 'habit', 'cue')) + part('Eye exercise', grid(1, 'eyePace', 'eyeTurns', tile('eye', 'Start', 'eyes', 'Follow the dot with your eyes, not your head'))) + part('App', grid(1, 'midnight', tile('trash', 'Reset app', 'reset', 'Erases all users, games and settings', '', 'danger')))] }
-let pairing, said = ''   // The code on screen, and the last thing the Sync tab said as { text, bad }
+let pairing   // The code on screen
 let tab = 'game', shown, rekeying   // The key setting that waits for a key press is rekeying
 const stat = statHTML, options = (key, list, label) => `<select class="field" id="${key}" data-set="${key}" aria-label="${label}"${tip(key)}>${list.map(([value, name = value]) => `<option value="${value}">${name}</option>`).join('')}</select>`
-const syncBox = () => `<p id="syncStatus" role="status">${syncStatus()}</p>${said ? `<p id="syncSaid" role="status" class="${said.bad ? 'down' : ''}">${escapeHTML(said.text)}</p>` : ''}${!link.key ? '' : deviceHTML(deviceName(), 'This device') + otherDevices().map(([id, d]) => deviceHTML(d.name, 'Last seen ' + ago(d.at), button('trash', 'dropDevice:' + id, 'Remove ' + escapeHTML(d.name), 'round danger', 'Stops it from syncing. It keeps what it has.'))).join('')}`
-const failing = () => !!link.key && !!trouble && (fails > 2 && navigator.onLine !== false || /version|room/.test(trouble))
-const syncStatus = () => !link.key ? trouble ? escapeHTML(trouble) + '.' : 'Share your games, streak and settings between devices. Encrypted, and no account needed.'
-  : trouble ? `Not synced: ${escapeHTML(trouble)}. ${navigator.onLine === false ? 'Everything syncs once you are back.' : 'It keeps trying.'}` : !syncedAt ? 'Syncing…' : `Synced ${ago(syncedAt)}. ${line?.spare ? 'The usual relay doesn’t answer, so others stand in.' : 'Changes sync by themselves.'}`
+const syncBox = () => `<p id="syncStatus" role="status">${syncStatus()}</p>${link.key ? devicesHTML() : ''}`
+const failing = () => !!link.key && !!syncError && (syncFails > 2 && navigator.onLine !== false || /version|room/.test(syncError))
+const syncStatus = () => !link.key ? syncError ? escapeHTML(syncError) + '.' : 'Share your games, streak and settings between devices. Encrypted, and no account needed.'
+  : syncError ? `Not synced: ${escapeHTML(syncError)}. ${navigator.onLine === false ? 'Everything syncs once you are back.' : 'It keeps trying.'}` : !syncedAt ? 'Syncing…' : `Synced ${ago(syncedAt)}. ${line?.spare ? 'The usual relay doesn’t answer, so others stand in.' : 'Changes sync by themselves.'}`
 function showSync() { const box = $('syncBox'), html = box && syncBox(); if (box && box.innerHTML != html && box.dataset.html != html) { box.innerHTML = html; box.dataset.html = html }
   const look = $('sync'), away = navigator.onLine === false; if (!look) return; drawSpin()
-  look.classList.toggle('unset', !link.key); look.classList.toggle('alert', !link.key ? !!trouble : away || failing()); look.classList.toggle('away', !!link.key && away)
-  look.setAttribute('aria-description', link.key || trouble ? syncStatus() : 'Sync with your other devices') }
+  look.classList.toggle('unset', !link.key); look.classList.toggle('alert', !link.key ? !!syncError : away || failing()); look.classList.toggle('away', !!link.key && away)
+  look.setAttribute('aria-description', link.key || syncError ? syncStatus() : 'Sync with your other devices') }
 // The Sync button on the home screen has a red dot when something is wrong and a gray one while you are offline
 const syncButton = () => button('sync', 'syncHome', 'Sync', 'round syncs', 'Sync', 'id="sync"')
-const say = (text, bad = false) => { said = text && { text, bad }; showSync() }
 const installBox = () => installer ? grid(1, tile('phone', 'Install', 'install', 'Opens in its own window, without the address bar')) : `<p class="dim">${installText('games')}</p>`, installChanged = () => { if (tab == 'sync') redraw() }
 const SHEETS = {
   code: ['', () => { const { code, url, video, text } = pairing ?? {}, qr = code && qrCode(url || code)
     return `${video ? '<div class="qr" id="camera"></div>' : ''}${qr ? `<div class="qr" role="img" aria-label="QR code">${qr}</div>` : ''}${code ? `<div class="coded"><output class="code">${escapeHTML(code)}</output>${button('copy', 'copy:' + (url ? 'url' : 'code'), 'Copy', 'round', url ? 'Copies a link that opens the app and joins' : 'Copies the code')}</div>` : ''}<p id="pairText" class="${code ? 'dim' : ''}" role="status">${escapeHTML(text ?? '')}</p>` }],
   settings: ['Settings', () => TABS[tab][2](), () => (document.fullscreenEnabled ? button('full', 'full', 'Full screen') : '') + button(my.theme, 'theme', 'Theme: ' + my.theme) + button('load', 'import', 'Import', 'round', 'Add games from a file. You can also drop one anywhere on the page') + button('save', 'export', 'Export', 'round', 'Save the games of this user to a file')],
   stats: ['Statistics', () => { const played = today(), day = log.filter(g => g.at > Date.now() - 864e5).length, levels = log.filter(g => g.number == game.number).slice(-20).map(g => g.level), [up, down] = bounds(), h = habit()
-    return `${disk.full ? '<p class="down">This browser isn’t saving your games. Before you close it, save them to a file in Settings, under Sync.</p>' : ''}<div class="halves"><section>${grid(3, stat(played.length, played.length == 1 ? 'game today' : 'games today'), stat(clock(total(played.map(g => g.seconds))), 'minutes today'), stat(levels.length ? average(levels).toFixed(1) : '–', 'average level'))}
+    return `${disk.full ? '<p class="down">This browser isn’t saving your games. Before you close it, export them in Settings.</p>' : ''}<div class="halves"><section>${grid(3, stat(played.length, played.length == 1 ? 'game today' : 'games today'), stat(clock(total(played.map(g => g.seconds))), 'minutes today'), stat(levels.length ? average(levels).toFixed(1) : '–', 'average level'))}
     ${log.length ? grid(3, stat(h.run || '–', 'day streak'), stat(h.best, 'best streak'), stat(h.days, h.days == 1 ? 'day played' : 'days played')) + calendarHTML(upto(5).flatMap(i => dots(h, weekOf(h.day) - 4 + i, true)), `The last 5 weeks. ${plural(h.week, 'day')} played this week.`) + calendarKey('Played', 'Day off', 'Missed') + `<p class="dim">${h.need ? `${saves(h)} your ${h.keep}-day streak. ` : ''}${plural(h.left, 'day')} off left this week.</p>` : ''}</section>
     <section>${grid('2;--min:7rem', options('which', [...new Set([game.number, ...log.map(g => g.number)])].map(n => [n, decode(n).name]), 'Mode'), options('measure', Object.keys(MEASURES).map(m => [m]), 'Measure'))}<div id="chart"></div>
     ${played.length ? fold('Today', `<div class="log">${played.slice(-20).reverse().map(g => { const [way, arrow] = g.manual ? ['', ''] : g.score >= up ? ['up', '▲ '] : g.score < down ? ['down', '▼ '] : ['', '']; return `<span class="dim">${g.manual ? 'M' : '#' + g.count}</span><span>${decode(g.number).name}</span><span>${g.level}-back</span><b class="${way}">${arrow}${g.score}%</b>` }).join('')}</div>`) : ''}${day > played.length ? `<p class="dim">${plural(day, 'game')} in the last 24 hours</p>` : ''}</section></div>` }],
   help: ['How to play', () => { const [up, down] = bounds(), list = rows => `<div class="list">${rows.map(([pic, name, text]) => `${icon(pic)}<b>${name}</b><span>${text}</span>`).join('')}</div>`, mark = (look, name) => `<span class="tile ${look}">${{ good: '✓', bad: '✗', late: '!' }[look]} ${name}</span>`
-    const round = (n, at, letter, text, marks = '') => `<div class="demo"><div role="img" aria-label="Square in cell ${at + 1} of 9. You hear ${letter}.">${grid(3, ...upto(9).map(i => `<i class="${i == at ? 'x' : ''}"></i>`))}</div><div><p><b>Round ${n}</b> <span class="dim" aria-hidden="true">${icon('audio')}<b>${letter}</b></span><br>${text}</p>${marks}</div></div>`
+    const round = (n, at, letter, text, marks = '') => `<div class="demo"><div role="img" aria-label="Square in cell ${at + 1} of 9. You hear ${letter}.">${grid(3, ...upto(9).map(i => `<i class="${i == at ? 'x' : ''}"></i>`))}</div><div><p><b>Round ${n}</b> <span class="dim" aria-hidden="true">${icon('audio')}<b>${letter}</b></span> ${marks}<br>${text}</p></div></div>`
     return `${pair(tile('next', 'Take the tour', 'tour', 'A short walk through the app'), tile('keyboard', 'Keys', 'sheet:settings:keys', 'See and change the keys'))}<p>Press a button when something matches <b>N rounds ago</b>. In dual n-back each round shows a square and says a letter. Here N is 2.</p>
     ${round(1, 2, 'K', 'Nothing to compare with yet, so press nothing.')}${round(2, 3, 'T', 'Still nothing.')}
     ${round(3, 2, 'H', 'Same place as round 1, so press Position. Another letter, so leave Sound alone.', mark('good', 'Position'))}
@@ -1111,11 +1330,12 @@ const SHEETS = {
     ${fold('Phone and offline', list([['sync', 'Sync', 'Your devices share games, streak and settings. In Settings, under Sync, press Add device, then scan or type the code on the other one. The button beside Help turns while they sync, and syncs at once when you press it. Volume and theme stay as they are on each device.'], ['phone', 'Install', 'On a phone, add the page to your home screen from the browser’s menu. It then opens like an app.'], ['save', 'Offline', 'Everything works without internet. Games you play offline sync once you are back.']]))}
     <p class="dim">Point at any button, or hold it on a touch screen, to see what it does.</p><footer class="dim"><b>Dedicated to the memory of D. Boon.</b><br>The name ${document.title} was inspired by Minutemen’s Double Nickels on the Dime. ${MOTTO}<br>More info: <a href="https://github.com/AvivYaish" target="_blank" rel="noopener noreferrer">https://github.com/AvivYaish</a></footer>` }] }
 function sheet(name, page = tab) {
-  if (name != 'code') pairing = null; if (name != shown || page != tab) said &&= said.fresh ? { ...said, fresh: false } : ''
+  if (name != 'code') pairing = null
   const box = $('sheet'), keep = box.open && shown == name && tab == page ? box.scrollTop : 0, [named, body, extra] = SHEETS[shown = name], title = pairing?.title ?? named; tab = page
   box.querySelectorAll('details').forEach(d => unfolded[d.open ? 'add' : 'delete'](d.dataset.fold))   // What was opened stays open
+  const kept = box.contains($('notice')) && $('notice'); if (kept) document.body.append(kept)   // A message outlives what is drawn anew
   box.innerHTML = `<header><div class="bar"><h2>${title}</h2><div>${extra?.() || ''}${button('close', 'close', 'Close', 'round solid')}</div></div>${name == 'settings' ? `<div class="tabs" role="tablist">${Object.entries(TABS).map(([id, [pic, label]]) => `<button role="tab" id="tab-${id}" aria-controls="page" aria-selected="${id == tab}" tabindex="${id == tab ? 0 : -1}" data-act="sheet:settings:${id}">${icon(pic)}${label}</button>`).join('')}</div>` : ''}</header><div class="flow" id="page"${name == 'settings' ? ` role="tabpanel" aria-labelledby="tab-${tab}"` : ''}>${body()}</div>`
-  box.ariaLabel = title; if (!box.open) box.showModal(); box.focus(); box.scrollTop = keep; relate(); if (name == 'stats') drawChart(); if (pairing?.video) $('camera').append(pairing.video); stepSoon()
+  if (kept) box.append(kept); box.ariaLabel = title; if (!box.open) box.showModal(); box.focus(); box.scrollTop = keep; relate(); if (name == 'stats') drawChart(); if (pairing?.video) $('camera').append(pairing.video); stepSoon()
 }
 function relate() {   // Keeps the open sheet in step with the game
   const many = document.querySelector('[data-for=many]'); if (many) { $('modeName').firstElementChild.textContent = recall(game); document.querySelectorAll('[data-set=reversed], [data-set=selfPaced]').forEach(i => i.checked = game[i.dataset.set]); many.hidden = game.many == 1 || has('c') || has('i'); document.querySelector('[data-for=math]').hidden = !has('m') }
@@ -1137,14 +1357,14 @@ const exportGames = () => saveFile('export.json', JSON.stringify(log))
 const pickFile = (accept, done, more) => Object.assign(document.createElement('input'), { type: 'file', accept, onchange() { done(this.files[0]) }, ...more }).click()
 async function loadGames(files) {
   const games = []; for (const file of files) try { if (file.size < 2e7) games.push(...validGames(JSON.parse(await file.text()))) } catch {}
-  if (!games.length) return alert(`There are no ${document.title} games in this file.`)
+  if (!games.length) return notice(`There are no ${document.title} games in this file.`, true)
   addGames(games); update(); sheet('stats')
 }
 const importGames = () => pickFile('.json', file => loadGames([file]))
 const dropText = 'Drop saved games', dropFiles = files => { if (!play && touring == null) return loadGames(files) }
 // Files can be dropped anywhere on the page. The app brings: dropFiles(files), and dropText, the hint that shows meanwhile.
 const dropHint = Object.assign(document.createElement('div'),{id:'dropHint',textContent:dropText})
-document.ondragover = e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(dropHint) } }
+document.ondragover = e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); (openedDialog() || document.body).append(dropHint) } }
 document.ondragleave = e => { if (!e.relatedTarget) dropHint.remove() }
 document.ondrop = e => { dropHint.remove(); if (e.dataTransfer.files.length) { e.preventDefault(); return dropFiles([...e.dataTransfer.files]) } }
 function eyes() { $('sheet').close(); $('eyes').hidden = false; $('eyes').innerHTML = `<i style="animation-duration:${2 * on.eyePace}s;animation-iteration-count:${on.eyeTurns / 2}"></i>`; $('eyes').firstChild.onanimationend = closeEyes; stepSoon() }
@@ -1153,7 +1373,7 @@ const cueBars = panel => ({ head: panel?.querySelector('header') })
 // The app brings: cueBars(panel), the bars above and below what scrolls and where that ends, and calls watchCues(element) with what can change.
 const cues = ['up','down'].map(turn => document.body.appendChild(Object.assign(document.createElement('div'),{className:'cue '+turn,ariaHidden:true,innerHTML:icon('chevron')})))
 function updateCues() {
-  const panel = [...document.querySelectorAll('dialog[open]')].at(-1), root = panel || document.documentElement, box = (panel || document.querySelector('main:not([hidden])') || document.body).getBoundingClientRect()
+  const panel = openedDialog(), root = panel || document.documentElement, box = (panel || document.querySelector('main:not([hidden])') || document.body).getBoundingClientRect()
   const {head,foot,end=panel ? box.bottom-1 : innerHeight} = cueBars(panel), bar = foot?.getBoundingClientRect(), high = cues[0].offsetHeight
   for (const [cue,shown,top] of [[cues[0],root.scrollTop > 8,head ? head.getBoundingClientRect().bottom : 0],[cues[1],root.scrollTop+root.clientHeight < root.scrollHeight-8,(bar?.bottom > end-high ? bar.top : end)-high]]) {
     if (cue.parentElement !== (panel || document.body)) (panel || document.body).append(cue)
@@ -1167,7 +1387,7 @@ function watchCues(part) {
   new MutationObserver(cueSoon).observe(part,{childList:true,subtree:true,attributeFilter:['hidden','open']}); cueSoon()
 }
 watchCues($('sheet'))
-$('sheet').onclose = () => { pairing = null; said = ''; focusOn('sheet:' + shown); stepSoon() }
+$('sheet').onclose = () => { pairing = null; focusOn('sheet:' + shown); stepSoon() }
 const closeEyes = () => { $('eyes').hidden = true; $('eyes').replaceChildren(); stepSoon() }
 
 const redraw = () => { if ($('sheet').open && shown == 'settings') sheet('settings') }
@@ -1177,11 +1397,9 @@ const ACTIONS = { play: start, theme: () => swapTheme(() => { my.theme = nextThe
   full: () => swapFullScreen().catch(() => {}), reset() { if (!confirm(`Erase everything? This deletes all users, games and settings${link.key ? ' on this device. Your other devices keep theirs' : ''}. You can’t undo this.`)) return; hangUp(); link.key = ''
     disk.keys().forEach(disk.remove); reloading = true; location.reload() },
   async syncHome() {   // Syncs now, or shows what to do
-    if (!link.key) return sheet('settings', 'sync'); fails = 0; await syncNow(true); if (play || $('sheet').open) return
-    if (trouble && navigator.onLine !== false) sheet('settings', 'sync'); else announce(trouble ? 'You are offline' : 'Synced') },
-  addDevice, syncNow: () => { fails = 0; syncNow(true) }, join: () => join(), scan, showKey() { pairing = { title: 'Sync key', key: true, code: keyText('sync', link.key) + relayAfter(), text: 'Lets any device join. Keep it secret.' }; sheet('code') },
-  async leave() { if (confirm('Stop syncing on this device? Your games and settings stay.')) { say('Leaving…'); await leave(); said = ''; redraw() } },
-  dropDevice(id) { const { name } = memory.devices[id]; if (!confirm(`Remove ${name}? It stops syncing the next time it connects, and keeps what it has.`)) return; memory.devices[id] = { name, at: after(memory.devices[id].at), out: true }; keepMemory(); sheet('settings'); syncSoon(0) },
+    if (!link.key) return sheet('settings', 'sync'); syncFails = 0; await syncNow(true); if (!syncError && !play) notice('Synced.') },
+  addDevice, removeDevice, join: () => join(), scan, showKey() { pairing = { title: 'Sync key', key: true, code: keyText('sync', link.key) + relayAfter(), text: 'Lets any device join. Keep it secret.' }; sheet('code') },
+  async leave() { if (confirm('Stop syncing on this device? Your games and settings stay.')) { notice('Leaving…'); await leave(); redraw(); notice('This device no longer syncs.') } },
   async copy(what) { await copyText(pairing?.[what] ?? ''); if ($('pairText')) $('pairText').textContent = 'Copied.' },
   install,
   wipe() { if (confirm(`Delete all ${plural(log.length, 'game')} of ${user}? You can’t undo this.`)) { mark(user, m => ({ era: after(m.era, log.at(-1)?.at ?? 0) })); disk.write(user + '-games', log = []); last = null; update(); sheet('settings') } },
@@ -1215,8 +1433,8 @@ oninput = e => {
 // A whole code joins by itself
 let joinTimer
 function typeCode(input) { clearTimeout(joinTimer); if (tidyCode(input)) joinTimer = setTimeout(() => join(), 800) }
-onchange = e => { if (e.target.id != 'relay') return; const url = e.target.value.trim() ? relaysIn(e.target.value) : defaultRelay; if (!url) { e.target.value = link.relay; return say('A relay address starts with wss://', true) }
-  e.target.value = link.relay = url; hangUp(); disk.write('sync', link); if (link.key) { say('Set the same on your other devices.'); syncSoon(0) } }
+onchange = e => { if (e.target.id != 'relay') return; const url = e.target.value.trim() ? relaysIn(e.target.value) : defaultRelay; if (!url) { e.target.value = link.relay; return notice('A relay address starts with wss://', true) }
+  e.target.value = link.relay = url; hangUp(); disk.write('sync', link); if (link.key) { notice('Set the same on your other devices.'); syncSoon(0) } }
 onkeydown = e => {
   const digit = e.location == 3 && /^Numpad(\d|Decimal)$/.test(e.code ?? '') ? e.code.slice(6).replace('Decimal', '.') : null, key = digit ?? (e.key ?? '').toLowerCase()   // Number pad digits are read by their place, so they work with Num Lock off too
   if (e.ctrlKey || e.metaKey || e.altKey || /^(shift|control|alt|meta|numlock)$/.test(key)) return
@@ -1236,7 +1454,7 @@ onkeydown = e => {
   else if (key != ' ') return
   e.preventDefault()
 }
-document.onvisibilitychange = () => { if (document.hidden) pause(true); else sync(); wakeLine() }
+document.onvisibilitychange = () => { if (document.hidden) pause(true); else sync() }
 let missed = false   // Whether something was saved during a game
 function sync() {   // Picks up what another tab or device saved, when it saves, when you come back to this tab and after a game
   if (play) { missed = true; return } const games = readGames(), sum = list => total(list.map(g => g.at))
@@ -1244,24 +1462,23 @@ function sync() {   // Picks up what another tab or device saved, when it saves,
   const seen = last; loadUser(user); last = seen; drawHome(); if ($('sheet').open && shown != 'code' && !rekeying && !$('sheet').querySelector('.field:is(input):focus, input:active')) sheet(shown)   // Nothing changes under your hands
 }
 onfocus = sync
-onstorage = e => { if (e.key == 'nback-toured' && !e.newValue) return location.reload(); if (e.key == 'nback-sync') { const old = link; link = readLink(); if (old.key != link.key || old.relay != link.relay) { hangUp(); memory = readMemory(); syncedAt = 0; syncSoon() } showSync() } else if (/^nback-(meta|synced)$/.test(e.key)) return; else if (e.key != 'nback-user') syncSoon(); sync() }   // Without the tour flag, another tab has erased everything
+onstorage = e => { if (e.key == 'nback-toured' && !e.newValue) return location.reload(); if (e.key == 'nback-sync') { const old = link; link = readLink(); if (old.key != link.key || old.relay != link.relay) { hangUp(); memory = readMemory(); syncedAt = 0; syncSoon() } showSync() } else if (/^nback-(meta|synced|beat)$/.test(e.key)) return; else if (e.key != 'nback-user') syncSoon(); sync() }   // Without the tour flag, another tab has erased everything
 matchMedia('(prefers-color-scheme: dark)').onchange = () => update()
 
 // Sync. Your devices share users, games and settings through a relay: a public server that passes on small messages. Nothing leaves this device until you add another one
 // Everything is encrypted here first, with a key that only your devices have. The relay sees neither what it is nor how many devices there are
 // Each device keeps everything. What arrives is joined with what is here, so the order never matters, nothing is lost when two devices play offline and any relay can be filled again from any device
 const FORMAT = 1   // Raise it when older copies of the app could no longer read what this one sends, as with a new mode. They then stop and ask for an update. A new setting doesn't need it
-const seconds = () => Math.floor(Date.now() / 1000), newer = (at = 0, back = 0) => Math.max(seconds() - back, at + 1)   // A time for a message that has to replace one from at
 const readLink = () => { const l = plain(disk.read('sync')); return { key: isKey(l.key) ? l.key : '', relay: relaysIn(l.relay) || defaultRelay } }
 const relaysIn = text => { try { return relayURLs(String(text)).join(' ') } catch { return '' } }   // One or several, with spaces between
 // What this device knows of the others and what it last saw on the usual relays (main) and on those that stand in (spare), as { label: [event, time, checksum] }. It only saves work: without it everything is read again
-const place = p => ({ newest: 0, checked: 0, partly: false, ...plain(p), seen: plain(plain(p).seen) })
+const place = p => ({ ...newPlace(), ...plain(p), seen: plain(plain(p).seen) })
 const readMemory = () => { const m = plain(disk.read('synced')); return { device: /^[0-9a-f]{32}$/.test(m.device) ? m.device : newId(16), devices: sift(plain(m.devices), d => time(d?.at)), main: place(m.main), spare: place(m.spare), spared: !!m.spared, joining: !!m.joining } }
 const random = n => [...crypto.getRandomValues(new Uint8Array(n))], newId = n => random(n).map(b => b.toString(16).padStart(2, 0)).join(''), keepMemory = () => { if (link.key) disk.write('synced', memory) }
 let link = readLink(), memory = readMemory()
 function useKey(key, joining = false) {   // A new key starts from nothing. What was deleted among other devices doesn't count here
   if (key != link.key) { hangUp(); disk.remove('synced'); memory = { ...readMemory(), joining }; const metas = readMetas(); for (const [name, m] of metas) if (m.gone) metas.delete(name); else Object.assign(m, { at: 0, era: 0, born: 0 }); writeMetas(metas) }
-  link.key = key; [trouble, fails, syncedAt] = ['', 0, 0]; if (key || link.relay != defaultRelay) disk.write('sync', link); else disk.remove('sync')
+  link.key = key; [syncError, syncFails, syncedAt] = ['', 0, 0]; if (key || link.relay != defaultRelay) disk.write('sync', link); else disk.remove('sync')
   if (key) { keepMemory(); stayPut() }
 }
 
@@ -1323,61 +1540,30 @@ function take(contents, joining) {
 }
 const later = (a, b) => a && (a.at > b.at || a.at == b.at && JSON.stringify(a) >= JSON.stringify(b))
 
-// One sync: read what is new, join it, then send each group that says something else here than there
-const sent = new Set, NOTHING = sumOf(JSON.stringify({ v: FORMAT }))
-async function exchange(asked) {
-  memory = readMemory()   // Another tab may have synced meanwhile
-  const key = link.key, me = keyOwner(key), from = { authors: [me.pubkey] }; let received = false   // Or sent
-  for (let round = 0; ; round++) {
-    if (round > 7) { syncSoon(5000); break }   // The others are sending a lot
-    const now = await openLine(); if (link.key != key) return
-    const there = now.spare ? memory.spare : memory.main, { seen } = there; let events = []
-    if (!now.heard) { now.heard = new Map; now.behind = true; now.listen({ ...from, since: seconds() - 120 }, e => { if (!sent.has(e.id) && e.pubkey == me.pubkey && tagOf(e, 'd')) { now.heard.set(e.id, e); syncSoon(50) } }) }
-    if (now.behind || memory.joining || !round && (asked || Date.now() - syncedAt > 3e5)) {   // An open connection has told of everything already
-      let newest = new Map, sure, full = memory.joining || !there.newest || Date.now() - there.checked > 6048e5 || there.partly && now.all()
-      if (!full && !({ newest } = await now.get({ ...from, since: there.newest - 172800 }, true)).newest.size) full = true   // Not even the last one is there, so the relay lost things. Two days back covers clocks that are off
-      if (full) {
-        ({ newest, sure } = await now.get(from, true)); if (memory.joining && !newest.size && !sure) throw Error('Cannot reach the relay')
-        if (sure || now.spare) for (const label in seen) if (!(newest.get(label)?.created_at >= seen[label][1])) delete seen[label]   // What a relay lost is sent again
-        there.checked = Date.now(); if (sure) there.partly = false
-      }
-      events = [...newest.values()]; now.behind = false
-    }
-    events = [...events, ...now.heard.values()].filter(e => seen[tagOf(e, 'd')]?.[0] != e.id && !sent.has(e.id)).sort(newestFirst).reverse(); now.heard.clear()
-    const contents = await Promise.all(events.map(e => readEvent(me, e).catch(() => NostrSync.verifyEvent(e) ? null : false))); if (link.key != key) return   // null is damage, which gets replaced. false is not from your devices
-    if (disk.full) { disk.failed.clear(); addGames(log); save() }   // Perhaps there is room again
-    const news = take(contents.filter(Boolean), memory.joining); if (disk.full) throw Error('This browser has no room left to save what the others sent')   // Nothing is sent either, as this device doesn't have it all. It tries again later
-    if (news) { received = true; sync() }
-    memory.joining = false; if (memory.devices[memory.device]?.out) { useKey(''); throw Error('Another device removed this one. To sync again, get a new code from it') }
-    events.forEach((e, i) => { const label = tagOf(e, 'd'); if (contents[i] === false) return; if (!(seen[label]?.[1] > e.created_at)) seen[label] = [e.id, e.created_at, contents[i] ? sumOf(JSON.stringify(contents[i])) : '']; there.newest = Math.max(there.newest, e.created_at) })
-    if (Date.now() - (memory.devices[memory.device]?.at || 0) > 216e5) memory.devices[memory.device] = { name: deviceName(), at: Date.now() }
-    keepMemory()
-    const mine = new Map([...groups()].map(([id, content]) => [me.label(id), content])), due = [...mine].map(([label, content]) => [label, content, sumOf(JSON.stringify(content))])
-    for (const label in seen) if (!mine.has(label)) due.push([label, { v: FORMAT }, NOTHING])   // Games that were deleted or moved to another group
-    const changes = due.filter(([label, , sum]) => seen[label]?.[2] != sum); if (!changes.length) { if (now.heard.size) continue; break }
-    received = true; if (now.spare) memory.spared = true
-    const send = async ([label, content, sum], i) => { const event = await sealEvent(me, label, content, newer(seen[label]?.[1], i), now.spare ? [endsIn(604800)] : []); sent.add(event.id)
-      try { await now.send(event); seen[label] = [event.id, event.created_at, sum]; there.newest = Math.max(there.newest, event.created_at); there.partly ||= !now.all() }   // A relay that is away missed this
-      catch (error) { if (!/replaced|newer/i.test(error.message)) throw error; delete seen[label]; now.behind = true } }   // Another device was faster. The next round joins what it sent
-    for (let i = 0; i < changes.length; i += 6) await Promise.all(changes.slice(i, i + 6).map((change, j) => send(change, i + j)))   // Each gets a second of its own, so a relay can hand them out in parts
-    if (link.key != key) return; keepMemory()
-  }
-  keepMemory(); if (memory.spared && line?.all() && Date.now() - emptied > 6e5) { emptied = Date.now(); emptyBackups(key).then(done => { if (done && link.key == key) { memory.spared = false; memory.spare = place(); keepMemory() } }) }
-  return received
+// What the shared sync asks for. Looking two days back covers clocks that are off
+const NOTHING = { v: FORMAT }, keyNow = () => link.key, syncTags = () => [], syncFilter = owner => ({ authors: [owner.pubkey] }), syncMargin = 172800, backupsHoldAll = true, syncStep = () => {}, syncMet = () => {}
+const placeOf = now => now.spare ? memory.spare : memory.main, textSum = content => sumOf(JSON.stringify(content))
+async function joinEvents(owner, events, again, place) {
+  const contents = await Promise.all(events.map(([, e]) => readEvent(owner, e).catch(() => NostrSync.verifyEvent(e) ? null : false))); await fingerUp(); if (!link.key || keyOwner(link.key) != owner) return false   // null is damage, which gets replaced. false is not from your devices
+  if (disk.full) { disk.failed.clear(); addGames(log); save() }   // Perhaps there is room again
+  const news = take(contents.filter(Boolean), memory.joining); if (disk.full) throw Error('This browser has no room left to save what the others sent')   // Nothing is sent either, as this device doesn't have it all. It tries again later
+  if (news) sync()
+  memory.joining = false; if (memory.devices[memory.device]?.out) throw Object.assign(Error('Another device removed this one. To sync again, get a new code from it'), { moved: true })
+  const { seen } = place
+  events.forEach(([label, e], i) => { if (contents[i] === false) return; if (!(seen[label]?.[1] > e.created_at)) seen[label] = [e.id, e.created_at, contents[i] ? textSum(contents[i]) : '']; place.newest = Math.max(place.newest, e.created_at) })
+  return news
+}
+function dueGroups(owner, now, { seen }) {
+  const mine = new Map([...groups()].map(([id, content]) => [owner.label(id), content]))
+  for (const label in seen) if (!mine.has(label)) mine.set(label, NOTHING)   // Games that were deleted or moved to another group
+  return [...mine].map(([label, content]) => ({ label, sum: textSum(content), value: () => content })).filter(({ label, sum }) => seen[label]?.[2] != sum)
 }
 
-// When to sync: soon after each change, when something arrives, when you come back and every five minutes. Never during a game
-let busy, syncTimer, emptied = 0, syncing, syncedAt = 0, trouble = '', fails = 0
-function syncSoon(ms = 1000) { if (link.key) { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, document.hidden ? 0 : ms) } }
-function syncNow(asked) {
-  if (!link.key || play || busy && asked !== true) return Promise.resolve()   // stop() and join() come back here
-  if (syncing) { if (asked === true) spin(true, true); syncSoon(300); return syncing }
-  clearTimeout(syncTimer); syncTimer = 0; spin(true, asked === true); let moved = false; const job = exchange(asked === true).then(any => { moved = any || asked === true; [trouble, fails, syncedAt] = ['', 0, Date.now()] }, error => {
-    fails++; hangUp(); trouble = error.message; if (link.key) { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, syncFailing() && backups().length ? 300 : Math.min(6e4, 5000 * 2 ** Math.min(fails, 4))) } }).finally(() => { syncing = null; showTick = moved && !trouble; spin(false); showSync() })
-  syncing = job; showSync(); return job
-}
-const syncOn = () => !!link.key, syncPending = () => syncTimer && !trouble
-addEventListener('offline', () => showSync()); addEventListener('online', () => showSync()); setInterval(() => { if (document.hidden) return; showSync(); if (syncedAt && !trouble && Date.now() - syncedAt > 3e5) syncNow() }, 20000)
+// Never during a game. stop() and join() come back here
+let busy
+const syncPause = 1000, lostHint = 'If you lost it, stop syncing on your other devices and add them again.', noticeButtons = {}
+const syncOn = () => !!link.key, syncWaits = asked => !!play || !asked && !!busy, changedHere = () => {}, syncEnded = () => {}
+async function syncRound(asked) { if (play) return false; memory = readMemory(); const { received, sent } = await syncOnce(asked); return received || sent > 0 }   // Another tab may have synced meanwhile
 
 // Letting a device in
 let trial = false   // Whether the key was made for a device that has yet to come
@@ -1385,33 +1571,33 @@ async function addDevice() {
   const mine = pairing = { title: 'Add device', text: 'Connecting…' }, shows = () => pairing == mine, tell = more => { if (shows() && Object.keys(more).some(k => mine[k] != more[k])) { Object.assign(mine, more); sheet('code') } }; sheet('code'); let used
   try {
     if (!link.key) { trial = true; useKey(newId(32)) }
-    await syncNow(); if (trouble) await syncNow(); if (trouble) throw Error(trouble)   // Everything is there before the other device asks for it
+    await syncNow(); if (syncError) await syncNow(); if (syncError) throw Error(syncError)   // Everything is there before the other device asks for it
     const code = newCode(), text = codeText(code), url = /^https?:$/.test(location.protocol) ? location.href.split('#')[0] + '#join=' + encodeURIComponent(text) : ''
-    if (shows()) ({ used } = await offerKey(code, { key: link.key }, { open: shows, say: problem => tell(problem ? { text: problem + '. Trying again…' } : { code: text, url, text: url ? 'Scan with your other device' : 'On the other device: Settings, Sync' }) }))
+    if (shows()) ({ used } = await offerKey(code, { key: link.key }, { open: shows, say: problem => tell(problem ? { text: problem + '. Trying again…' } : { code: text, url, text: pairHow }) }))
     if (!used) tell({ code: '', url: '', text: 'This code has expired. Close this and add the device again.' })
-  } catch (error) { tell({ code: '', url: '', text: error.message.replace(/\.$/, '') + '.' }) }
-  if (used) { trial = false; said = { text: 'Device added. From now on everything syncs by itself.', fresh: true }; if (shows()) sheet('settings', 'sync'); syncSoon(0) }
-  else if (trial && (shows() || !pairing)) { const key = link.key; trial = false; await openLine().then(now => emptyKey(now, key)).catch(() => {}); if (link.key == key) useKey('') }   // Nobody came, so nothing stays behind
+  } catch (error) { tell({ code: '', url: '', text: reason(error) + '.' }) }
+  if (used) { trial = false; if (shows()) sheet('settings', 'sync'); if (!play) notice('Device added. Everything now syncs by itself.'); syncSoon(0) }
+  else if (trial && (shows() || !pairing)) { const key = link.key; trial = false; await syncing; await openLine().then(now => emptyKey(now, key)).catch(() => {}); if (link.key == key) useKey('') }   // Nobody came, so nothing stays behind
   showSync()
 }
 async function join(text = $('joinCode')?.value ?? '') {
-  if (busy) return; const relay = link.relay; let typed; try { typed = typedCode(text) } catch (error) { return say(error.message, true) }
-  let { key } = typed; busy = true; say('Joining…'); await syncing
+  if (busy) return; const relay = link.relay; let typed; try { typed = typedCode(text) } catch (error) { return notice(error.message, true) }
+  let { key } = typed; busy = true; notice('Joining…'); await syncing
   try {
     const to = typed.relays || defaultRelay; if (to != link.relay) { hangUp(); link.relay = to }
     if (!key) ({ key } = await takeKey(typed.code))
     if (key == link.key) throw Error('This device already syncs with that one')
-    if (link.key) { link.relay = relay; hangUp(); await leave(); link.relay = to; hangUp() } trial = false; useKey(key, true); await syncNow(true); if (trouble) await syncNow(true); if (trouble) throw Error(trouble); if ($('joinCode')) $('joinCode').value = ''; said = { text: 'Joined. From now on everything syncs by itself.', fresh: true }
-    if ($('sheet').open && shown == 'settings') sheet('settings', 'sync'); else { announce(said.text); said = '' }
-  } catch (error) { if (link.key != key) { link.relay = relay; hangUp() } say(error.message.replace(/\.$/, '') + '.', true) } finally { busy = false; syncSoon() }
+    if (link.key) { link.relay = relay; hangUp(); await leave(); link.relay = to; hangUp() } trial = false; useKey(key, true); await syncNow(true); if (syncError) await syncNow(true); if (syncError) throw Error(syncError); if ($('joinCode')) $('joinCode').value = ''
+    if ($('sheet').open && shown == 'settings') sheet('settings', 'sync'); notice('Joined. Everything now syncs by itself.')
+  } catch (error) { if (link.key != key) { link.relay = relay; hangUp() } notice(reason(error) + '.', true) } finally { busy = false; syncSoon() }
 }
 async function leave() {   // The others are told. The last device to go empties the relay
-  const key = link.key; try { const now = await inTime(openLine(), 10000, ''); if (otherDevices().length) { memory.devices[memory.device] = { ...memory.devices[memory.device], at: Date.now(), out: true }; const me = keyOwner(key), label = me.label('["devices"]'), old = (now.spare ? memory.spare : memory.main).seen[label]; await now.send(await sealEvent(me, label, { v: FORMAT, devices: inOrder(memory.devices) }, newer(old?.[1]))) } else await emptyKey(now, key) } catch {}
+  const key = link.key; try { const now = await inTime(openLine(), 10000, ''); if (otherDevices().length) { memory.devices[memory.device] = { ...memory.devices[memory.device], at: Date.now(), out: true }; const me = keyOwner(key), label = me.label('["devices"]'), old = placeOf(now).seen[label]; await now.send(await sealEvent(me, label, { v: FORMAT, devices: inOrder(memory.devices) }, nextStamp(old?.[1]))) } else await emptyKey(now, key) } catch {}
   if (link.key == key) useKey('')
 }
 // Where a browser doesn't allow the camera, it takes a photo or opens a picture instead
 async function scan() {
-  if (!navigator.mediaDevices?.getUserMedia) return pickFile('image/*', file => photoCode(file).then(join, error => say(error.message, true)), { capture: 'environment' })
+  if (!navigator.mediaDevices?.getUserMedia) return pickFile('image/*', file => photoCode(file).then(join, error => notice(error.message, true)), { capture: 'environment' })
   const video = Object.assign(document.createElement('video'), { muted: true, playsInline: true }), mine = pairing = { title: 'Scan a code', video, text: '' }, shows = () => pairing == mine; sheet('code')
   const code = await filmCode(video, { open: shows, say: text => { mine.text = text; if (shows() && $('pairText')) $('pairText').textContent = text } })
   if (code) { pairing = null; sheet('settings', 'sync'); join(code) }
